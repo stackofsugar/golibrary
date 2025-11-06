@@ -1,0 +1,126 @@
+<div class="flex flex-row h-dvh mx-2">
+  <div class="m-auto h-fit basis-6/6 md:basis-4/6 lg:basis-3/6 xl:basis-2/6">
+    <div class="card bg-base-300 card-md shadow-sm">
+      <div class="card-body">
+        <% if flash[:alert] %>
+          <div role="alert" class="alert alert-error mb-3" data-turbo-temporary="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div class="flex flex-col">
+              <div><%= flash[:alert] %></div>
+              <% if flash[:errors] %>
+                <ul class="list-disc ps-6 pt-2">
+                  <% flash[:errors].each do |err| %>
+                    <li class="text-sm"><%= err %></li>
+                  <% end %>
+                </ul>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+        <% if flash[:notice] %>
+          <div role="alert" class="alert alert-info" data-turbo-temporary="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="h-6 w-6 shrink-0 stroke-current">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span><%= flash[:notice] %></span>
+          </div>
+        <% end %>
+        <h1 class="text-3xl font-bold card-title mb-6 justify-center">
+          <div class="mx-1 h-[70px]">
+            <%= image_tag "golibrary.svg", class: "h-[70px] mb-1" %>
+          </div>
+          <div class="mx-1 divider divider-horizontal"></div>
+          <div class="flex flex-col">
+            <div class="flex"><%= action == :login ? "Masuk" : "Daftar" %></div>
+            <div class="font-normal text-base flex flex-col flex-wrap">
+              <div>Golibrary</div>
+            </div>
+          </div>
+        </h1>
+        <%= form_with do |form| %>
+          <label class="input mb-4 w-full">
+            <i class="bi bi-person-fill text-xl"></i>
+            <%= form.text_field :email_address,
+              required: true,
+              autofocus: true,
+              autocomplete: "email",
+              placeholder: "Email",
+              class: "grow",
+              value: flash[:email_address]
+            %>
+          </label>
+          <div class="join w-full" data-controller="password-field">
+            <label class="input w-full">
+              <i class="bi bi-key-fill text-xl"></i>
+              <%= form.password_field :password,
+                required: true,
+                autofocus: true,
+                autocomplete: action == :login ? "current-password" : "new-password",
+                placeholder: "Password",
+                class: "grow",
+                data: {"password-field-target": "form"} 
+              %>
+            </label>
+            <button 
+              class="btn btn-primary join-item swap swap-active" 
+              type="button"
+              data-action="password-field#toggle"
+              data-password-field-target="switcher"
+            >
+              <div class="swap-on">
+                <i class="bi bi-eye-fill"></i>
+              </div>
+              <div class="swap-off">
+                <i class="bi bi-eye-slash-fill"></i>
+              </div>
+            </button>
+          </div>
+          <% if action == :register %>
+            <div class="join w-full mt-4" data-controller="password-field">
+              <label class="input w-full">
+                <i class="bi bi-key-fill text-xl"></i>
+                <%= form.password_field :password_confirmation,
+                  required: true,
+                  autofocus: true,
+                  autocomplete: "new-password",
+                  placeholder: "Konfirmasi Password",
+                  class: "grow",
+                  data: {"password-field-target": "form"} 
+                %>
+              </label>
+              <button 
+                class="btn btn-primary join-item swap swap-active" 
+                type="button"
+                data-action="password-field#toggle"
+                data-password-field-target="switcher"
+              >
+                <div class="swap-on">
+                  <i class="bi bi-eye-fill"></i>
+                </div>
+                <div class="swap-off">
+                  <i class="bi bi-eye-slash-fill"></i>
+                </div>
+              </button>
+            </div>
+            <% if action == :register %>
+              <label class="label mt-4">
+                <%= form.checkbox "admin", class: "checkbox" %>
+                Buat sebagai Admin
+              </label>
+            <% end %>
+          <% end %>
+          <%= form.submit "Masuk", class: "btn btn-primary w-full mt-6", data: {turbo: "false"} %>
+          <div class="mt-4 text-center text-wrap">
+            <% if action == :login %>
+              Tidak memiliki akun? <%= link_to "Klik untuk mendaftar", register_path, class: "link link-primary" %>
+            <% else %>
+              Sudah memiliki akun? <%= link_to "Klik untuk masuk", login_path, class: "link link-primary" %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
