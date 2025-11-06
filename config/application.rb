@@ -23,5 +23,14 @@ module Golibrary
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    # Set default locale to ID
+    config.i18n.default_locale = :id
+
+    # Configuration for custom session cookie key
+    Rails.application.config.session_store :cookie_store, key: "gosession"
+
+    # Set Active Storage route prefix
+    config.active_storage.routes_prefix = "gostorage"
   end
 end
