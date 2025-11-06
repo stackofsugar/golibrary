@@ -3,7 +3,7 @@ module Authentication
 
   included do
     before_action :require_authentication
-    helper_method :authenticated?
+    helper_method :authenticated?, :admin?
   end
 
   class_methods do
@@ -15,9 +15,21 @@ module Authentication
       skip_before_action :require_authentication, **options
       before_action :require_unauthenticated, **options
     end
+
+    def only_admin(**options)
+      before_action :require_admin, **options
+    end
   end
 
   private
+    def admin?
+      resume_session&.user.admin
+    end
+
+    def require_admin
+      !admin? && redirect_to(root_path)
+    end
+
     def authenticated?
       resume_session
     end
