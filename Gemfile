@@ -18,6 +18,8 @@ gem "stimulus-rails"
 gem "jbuilder"
 # Use Tailwind CSS
 gem "tailwindcss-rails"
+# Validate Active Storage [https://github.com/igorkasyanchuk/active_storage_validations]
+gem "active_storage_validations"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 gem "bcrypt", "~> 3.1.7"
