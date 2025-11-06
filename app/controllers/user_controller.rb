@@ -7,7 +7,7 @@ class UserController < ApplicationController
   end
 
   def create
-    user = User.new(params.permit(:email_address, :password, :password_confirmation))
+    user = User.new(params.permit(:email_address, :password, :password_confirmation, :admin))
     if user.save
       redirect_to login_path, notice: "Silakan masuk menggunakan akun yang baru saja anda buat"
     else
