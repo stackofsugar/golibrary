@@ -1,0 +1,29 @@
+<%= form_with model: model do |form| %>
+  <% if model.errors.any? %>
+    <div role="alert" class="alert alert-error mb-3" data-turbo-temporary="true">
+      <i class="bi bi-exclamation-circle"></i>
+      <span>Terjadi kesalahan!</span>
+    </div>
+  <% end %>
+  <% if flash[:notice] %>
+    <div role="alert" class="alert alert-info mb-3" data-turbo-temporary="true">
+      <i class="bi bi-info-circle"></i>
+      <span><%= flash[:notice] %></span>
+    </div>
+  <% end %>
+  <% if flash[:alert] %>
+    <div role="alert" class="alert alert-error mb-3" data-turbo-temporary="true">
+      <i class="bi bi-exclamation-circle"></i>
+      <span><%= flash[:alert] %></span>
+    </div>
+  <% end %>
+  <div>
+    <div class="grid gap-x-6 gap-y-3 grid-cols-1 @lg:grid-cols-2">
+      <%= yield form %>
+    </div>
+    <div class="mt-6">
+      <%= form.submit "Submit", class: "btn btn-wide btn-primary" %>
+      <%= link_to "Cancel", cancel_path, class: "btn btn-warning" %>
+    </div>
+  </div>
+<% end %>

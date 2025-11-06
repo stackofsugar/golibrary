@@ -1,0 +1,14 @@
+<div>
+  <fieldset class="fieldset">
+    <legend class="fieldset-legend gap-1">
+      <span><%= local_assigns[:title] ? title : name.humanize.titleize %></span>
+    </legend>
+    <%= form.textarea name.to_sym,
+      class: "textarea w-full" + (model.errors[name.to_sym].any? ? " input-error" : ""),
+      rows: local_assigns[:rows] ? rows : 5
+    %>
+    <% model.errors.where(name.to_sym).each do |err| %>
+      <p class="label text-error text-wrap"><%= err.full_message %></p>
+    <% end %>
+  </fieldset>
+</div>

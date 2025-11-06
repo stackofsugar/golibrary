@@ -1,0 +1,8 @@
+<li>
+  <%= link_to "Katalog", root_path %>
+</li>
+<li><a>Favorit</a></li>
+<li><a>Profil</a></li>
+<%= form_with url: logout_path, method: :post do |form| %>
+  <li><%= form.submit "Logout", class: "text-error" %></li>
+<% end %>

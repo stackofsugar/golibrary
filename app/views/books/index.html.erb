@@ -1,0 +1,21 @@
+<% content_for :title, "Katalog" %>
+
+<div>
+  <h1 class="text-2xl">Katalog Golibrary</h1>
+  <div class="mt-6">
+    <div class="grid @4xl:grid-cols-3 @xl:grid-cols-2 grid-cols-1 gap-3">
+      <% @book.each do |book| %>
+        <div class="card bg-base-100 shadow-sm border border-base-200">
+          <%= link_to book do %>
+            <div class="card-body">
+              <div>
+                <h2 class="card-title"><%= book.nama %></h2>
+                <p><%= book.deskripsi %></p>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

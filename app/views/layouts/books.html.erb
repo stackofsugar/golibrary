@@ -1,0 +1,44 @@
+<% content_for :content do %>
+  <div class="navbar bg-base-300 shadow-sm">
+    <div class="navbar-start">
+      <div class="dropdown">
+        <div tabindex="0" role="button" class="btn btn-ghost md:hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
+        </div>
+        <ul
+          tabindex="-1"
+          class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+        >
+          <%= render "partials/navbar_links" %>
+        </ul>
+      </div>
+      <%= link_to root_path, class: "btn btn-ghost text-xl" do %>
+        <div class="flex items-center gap-2">
+          <div class="mx-1 h-10">
+            <%= image_tag "golibrary.svg", class: "h-10 mb-1" %>
+          </div>
+          <div>
+            Golibrary
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <div class="navbar-center hidden md:flex">
+      <ul class="menu menu-horizontal px-1">
+        <%= render "partials/navbar_links" %>
+      </ul>
+    </div>
+    <div class="navbar-end">
+      <% if admin? %>
+        <%= link_to new_book_path, class: "btn btn-primary" do %>
+          <i class="bi bi-upload"></i>&middot; Upload
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+  <div class="pt-5 px-8 @container">
+    <%= yield %>
+  </div>
+<% end %>
+
+<%= render template: "layouts/application" %>

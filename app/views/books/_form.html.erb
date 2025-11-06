@@ -1,0 +1,18 @@
+<div>
+  <h1 class="text-2xl">Upload Buku</h1>
+  <div class="mt-5">
+    <%= render "partials/forms/wrapper", model: @book, cancel_path: cancel_path do |form| %>
+      <%= render "partials/forms/default", form: form, model: @book, name: "nama", type: "text_field", autofocus: true %>
+      <%= render "partials/forms/file", form: form, model: @book, name: "foto", optional: @book.persisted?, accept: "image/png image/jpeg" do %>
+        <% if @book.persisted? %>
+          <% content_for :label do %>
+            <span class="label text-warning text-wrap">Kosongi jika tidak ingin mengganti foto</span>
+          <% end %>
+        <% end %>
+      <% end %>
+      <div class="@lg:col-span-2">
+        <%= render "partials/forms/textarea", form: form, model: @book, name: "deskripsi" %>
+      </div>
+    <% end %>
+  </div>
+</div>
