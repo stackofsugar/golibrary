@@ -4,9 +4,7 @@
       <div class="card-body">
         <% if flash[:alert] %>
           <div role="alert" class="alert alert-error mb-3" data-turbo-temporary="true">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+            <i class="bi bi-exclamation-circle"></i>
             <div class="flex flex-col">
               <div><%= flash[:alert] %></div>
               <% if flash[:errors] %>
@@ -20,10 +18,8 @@
           </div>
         <% end %>
         <% if flash[:notice] %>
-          <div role="alert" class="alert alert-info" data-turbo-temporary="true">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="h-6 w-6 shrink-0 stroke-current">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
+          <div role="alert" class="alert alert-info mb-3" data-turbo-temporary="true">
+            <i class="bi bi-info-circle"></i>
             <span><%= flash[:notice] %></span>
           </div>
         <% end %>
@@ -60,7 +56,8 @@
                 autocomplete: action == :login ? "current-password" : "new-password",
                 placeholder: "Password",
                 class: "grow",
-                data: {"password-field-target": "form"} 
+                data: {"password-field-target": "form"},
+                value: ((action == :login) && (Rails.env == "development")) ? "Password123" : nil
               %>
             </label>
             <button 
