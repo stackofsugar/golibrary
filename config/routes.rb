@@ -1,7 +1,13 @@
 Rails.application.routes.draw do
-  # root "posts#index"
+  root "books#index"
   get "up" => "rails/health#show", as: :rails_health_check
 
   # Authentication
-  resource :session
+  get "login",  to: "sessions#new"
+  post "login", to: "sessions#create"
+  post "logout", to: "sessions#destroy"
+
+  # Registration
+  get "register", to: "user#new"
+  post "register", to: "user#create"
 end
