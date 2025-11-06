@@ -10,4 +10,7 @@ Rails.application.routes.draw do
   # Registration
   get "register", to: "user#new"
   post "register", to: "user#create"
+
+  # Books
+  resources :books, except: :index
 end
